@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Bible, CalendarDays, ChevronRight, HandHeart, MapPin, Mic, Sunrise, Video } from '../ui/icons'
 import ShareVerse from './ShareVerse'
-import { fetchPassageText, formatReference, guideDay, guideDayForDate, readerPath, readingLabel, verseOfTheDay, type Reference } from '../../lib/bible'
+import { fetchPassageText, formatReference, guideDay, guideDayForDate, readerPath, readingLabel, sharePath, verseOfTheDay, type Reference } from '../../lib/bible'
 import { fetchPrayerWalls, fetchUpcoming, formatDay, wallStatus, type Initiative, type PrayerWall } from '../../lib/community'
 
 /** Today's verse from the verse-of-the-day dataset, with its BSB text. */
@@ -39,7 +39,7 @@ export function VerseOfTheDayCard() {
         <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-white/85">Today’s guide <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" /></span>
       </div>
     </Link>
-    {verse?.text && <ShareVerse text={verse.text} reference={`${formatReference(verse)} (BSB)`} path={readerPath(verse)} className="absolute right-3 top-3 z-[4]" />}
+    {verse?.text && <ShareVerse text={verse.text} reference={`${formatReference(verse)} (BSB)`} path={sharePath(verse)} className="absolute right-3 top-3 z-[4]" />}
     </div>
   )
 }

@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@paper-design/shaders-react": "^0.0.82",
+    "@resvg/resvg-js": "^2.6.2",
     "@supabase/supabase-js": "^2.110.0",
     "@tiptap/extension-color": "^3.35.0",
     "@tiptap/extension-highlight": "^3.35.0",
@@ -35,6 +36,7 @@
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router-dom": "^7.1.5",
+    "satori": "^0.63.2",
     "tailwind-merge": "^3.6.0",
     "web-push": "^4.0.0"
   },

@@ -6,6 +6,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/v/:path*",
+      "destination": "/api/share?p=:path*"
+    },
+    {
       "source": "/((?!api/|assets/|icons/|favicon.ico|manifest.webmanifest|sw.js).*)",
       "destination": "/index.html"
     }

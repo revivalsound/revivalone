@@ -60,6 +60,25 @@ export function readerPath(reference: Reference, translation = DEFAULT_TRANSLATI
   return reference.verse ? `${base}#v${reference.verse}` : base
 }
 
+/** [16, 17, 18, 20] → "16-18,20" */
+export function verseSpec(verses: number[]) {
+  const sorted = [...new Set(verses)].sort((a, b) => a - b)
+  const parts: string[] = []
+  let start = sorted[0]
+  for (let index = 1; index <= sorted.length; index += 1) {
+    if (sorted[index] === sorted[index - 1] + 1) continue
+    parts.push(start === sorted[index - 1] ? `${start}` : `${start}-${sorted[index - 1]}`)
+    start = sorted[index]
+  }
+  return parts.join(',')
+}
+
+/** A link for sharing: /v/BSB/JHN/3/16-18. It shows a preview of the verse in other apps, then opens the chapter. */
+export function sharePath(reference: Reference | { book: string; chapter: number; verses: number[] }, translation = DEFAULT_TRANSLATION) {
+  const verses = 'verses' in reference ? reference.verses : reference.verse ? [reference.verse, ...(reference.endVerse ? Array.from({ length: Math.max(0, reference.endVerse - reference.verse) }, (_, index) => reference.verse! + index + 1) : [])] : []
+  return `/v/${translation}/${reference.book}/${reference.chapter}${verses.length ? `/${verseSpec(verses)}` : ''}`
+}
+
 /* ── Requests (cached for the session) ── */
 
 const cache = new Map<string, Promise<unknown>>()

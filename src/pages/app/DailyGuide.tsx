@@ -7,6 +7,7 @@ import { useAuth } from '../../lib/AuthContext'
 import {
   dateForGuideDay, DEFAULT_TRANSLATION, fetchCommentary, fetchPassageText, formatReference, GUIDE_DAYS, guideDay, guideDayForDate,
   readerPath, readingKey, readingLabel, TRACK_LABEL, verseOfTheDay, type GuideReading, type Reference,
+  sharePath,
 } from '../../lib/bible'
 import { fetchGuideYear, saveGuideDay, streak, type GuideProgress } from '../../lib/reading'
 
@@ -193,7 +194,7 @@ export default function DailyGuide() {
                 ) : <p className="mt-4 text-sm text-white/75">The verse of the day couldn’t load. Check your connection.</p>}
             </div>
           </Link>
-          {votd?.text && <ShareVerse text={votd.text} reference={`${formatReference(votd)} (BSB)`} path={readerPath(votd)} label={votd.holiday ? `Verse of the day · ${votd.holiday}` : 'Verse of the day'} />}
+          {votd?.text && <ShareVerse text={votd.text} reference={`${formatReference(votd)} (BSB)`} path={sharePath(votd)} label={votd.holiday ? `Verse of the day · ${votd.holiday}` : 'Verse of the day'} />}
           </div>
 
           {/* Readings */}

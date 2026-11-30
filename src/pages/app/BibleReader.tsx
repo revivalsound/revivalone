@@ -17,6 +17,7 @@ import { useAuth } from '../../lib/AuthContext'
 import {
   bookById, bookSlug, DEFAULT_TRANSLATION, fetchChapter, findBook, formatReference, translationById, TRANSLATIONS, verseText,
   type ChapterContent,
+  sharePath,
 } from '../../lib/bible'
 import {
   fetchHighlights, HIGHLIGHT_COLORS, readLast, readPrefs, ReadingNotReady, removeHighlights, saveHighlights, writeLast, writePrefs,
@@ -363,7 +364,7 @@ export default function BibleReader() {
             </div>
             {selectedList.length === 1 && <ActionButton onClick={() => (user ? setNoteOpen(true) : needAccount())} icon={<Pen className="h-4 w-4" />}>{highlights.get(selectedList[0])?.note ? 'Edit note' : 'Note'}</ActionButton>}
             <ActionButton onClick={copy} icon={copied ? <Check className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}>{copied ? 'Copied' : 'Copy'}</ActionButton>
-            <ActionButton onClick={() => setSharingVerse({ text: selectionText, reference: `${selectionLabel} (${current.short})`, path: `${location.pathname}#v${selectedList[0]}` })} icon={<Share className="h-4 w-4" />}>Share</ActionButton>
+            <ActionButton onClick={() => setSharingVerse({ text: selectionText, reference: `${selectionLabel} (${current.short})`, path: sharePath({ book: book?.id ?? params.book ?? '', chapter: chapterNumber, verses: selectedList }, translation) })} icon={<Share className="h-4 w-4" />}>Share</ActionButton>
             <ActionButton onClick={() => navigate('/create/post', { state: { draft: { kind: 'word', scripture: selectionLabel, body: `“${selectionText}” (${selectionLabel}, ${current.short})`, tags: 'scripture' } } })} icon={<Pen className="h-4 w-4" />}>Post</ActionButton>
             <ActionButton className="lg:hidden" onClick={() => setStudyOpen(true)} icon={<Notebook className="h-4 w-4" />}>Study</ActionButton>
           </div>

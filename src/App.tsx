@@ -20,6 +20,7 @@ const Community = lazy(() => import('./pages/app/Community'))
 const Events = lazy(() => import('./pages/app/Events'))
 const Academy = lazy(() => import('./pages/app/Academy'))
 const BibleReader = lazy(() => import('./pages/app/BibleReader'))
+const VerseLink = lazy(() => import('./pages/app/VerseLink'))
 const BibleHome = lazy(() => import('./pages/app/BibleReader').then(module => ({ default: module.BibleHome })))
 const DailyGuide = lazy(() => import('./pages/app/DailyGuide'))
 const CreateCourse = lazy(() => import('./pages/app/CreateCourse'))
@@ -122,6 +123,7 @@ export default function App() {
               <Route path="/academy" element={<Academy />} />
               <Route path="/academy/:slug" element={<CoursePage />} />
               <Route path="/bible" element={<BibleHome />} />
+              <Route path="/v/:translation/:book/:chapter/:verses?" element={<VerseLink />} />
               <Route path="/bible/:translation/:book/:chapter" element={<BibleReader />} />
               <Route path="/guide" element={<DailyGuide />} />
               <Route path="/guide/:day" element={<DailyGuide />} />
