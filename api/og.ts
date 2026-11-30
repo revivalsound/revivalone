@@ -1,5 +1,6 @@
 import satori from 'satori'
 import { Resvg } from '@resvg/resvg-js'
+import jpeg from 'jpeg-js'
 import { clip, loadVerse, origin } from './_verse.js'
 
 /**
@@ -90,8 +91,10 @@ export default async function handler(req: any, res: any) {
     if (!fonts.length) throw new Error('No fonts could be loaded.')
     // Pictures are fetched here (satori needs them as data) so a slow photo cannot break the card.
     const svg = await satori(await inline(tree) as any, { width: 1200, height: 630, fonts })
-    const buffer = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng()
-    res.setHeader('Content-Type', 'image/png')
+    const rendered = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render()
+    // JPEG keeps the photo card small: WhatsApp skips preview pictures over about 300 KB.
+    const buffer = jpeg.encode({ data: rendered.pixels, width: rendered.width, height: rendered.height }, 84).data
+    res.setHeader('Content-Type', 'image/jpeg')
     res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=604800, stale-while-revalidate=604800')
     return res.status(200).send(buffer)
   } catch (error) {

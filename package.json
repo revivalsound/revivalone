@@ -31,6 +31,7 @@
     "clsx": "^2.1.1",
     "dompurify": "^3.5.0",
     "free-use-bible-api": "^1.16.0",
+    "jpeg-js": "^0.4.4",
     "livekit-client": "^2.25.0",
     "livekit-server-sdk": "^2.20.1",
     "react": "^19.2.7",

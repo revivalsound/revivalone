@@ -14,7 +14,7 @@ export default async function handler(req: any, res: any) {
   const verse = await loadVerse(path)
   const target = verse?.readerPath ?? '/bible'
   const pageUrl = `${base}/v/${path.replace(/^\/+/, '')}`
-  const image = `${base}/api/og?p=${encodeURIComponent(path)}`
+  const image = `${base}/api/og?v=2&p=${encodeURIComponent(path)}`
 
   const title = verse ? `${verse.reference} (${verse.short}) · Revival Sound Tent` : 'Revival Sound Tent'
   const description = verse?.text ? `“${clip(verse.text, 280)}”` : 'Read the Bible, pray together and carry revival city by city.'
@@ -33,7 +33,7 @@ export default async function handler(req: any, res: any) {
 <meta property="og:url" content="${escape(pageUrl)}" />
 <meta property="og:image" content="${escape(image)}" />
 <meta property="og:image:secure_url" content="${escape(image)}" />
-<meta property="og:image:type" content="image/png" />
+<meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="${escape(verse ? `${verse.reference} on a Revival Sound Tent card` : 'Revival Sound Tent')}" />
