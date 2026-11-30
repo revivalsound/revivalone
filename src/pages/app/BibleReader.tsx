@@ -6,6 +6,8 @@ import {
 import { Notice } from '../../components/ui/kit'
 import ChapterText from '../../components/bible/ChapterText'
 import Sheet from '../../components/ui/Sheet'
+import ShareSheet from '../../components/ui/ShareSheet'
+import { verseImage } from '../../lib/shareImage'
 import Select from '../../components/ui/Select'
 import { useTheme } from '../../lib/theme'
 import { NARRATORS, useBibleAudio } from '../../lib/bibleAudio'
@@ -57,6 +59,9 @@ export default function BibleReader() {
   const [studyOpen, setStudyOpen] = useState(false)
   const [noteOpen, setNoteOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [sharingVerse, setSharingVerse] = useState<{ text: string; reference: string; path: string } | null>(null)
+  // Stable across re-renders (the audio player updates the page often), so the picture is drawn once.
+  const makeShareImage = useMemo(() => (sharingVerse ? () => verseImage({ text: sharingVerse.text, reference: sharingVerse.reference, label: 'From the Bible' }) : undefined), [sharingVerse])
   const [saveError, setSaveError] = useState('')
   const player = useBibleAudio()
 
@@ -358,7 +363,8 @@ export default function BibleReader() {
             </div>
             {selectedList.length === 1 && <ActionButton onClick={() => (user ? setNoteOpen(true) : needAccount())} icon={<Pen className="h-4 w-4" />}>{highlights.get(selectedList[0])?.note ? 'Edit note' : 'Note'}</ActionButton>}
             <ActionButton onClick={copy} icon={copied ? <Check className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}>{copied ? 'Copied' : 'Copy'}</ActionButton>
-            <ActionButton onClick={() => navigate('/create/post', { state: { draft: { kind: 'word', scripture: selectionLabel, body: `“${selectionText}” (${selectionLabel}, ${current.short})`, tags: 'scripture' } } })} icon={<Share className="h-4 w-4" />}>Post</ActionButton>
+            <ActionButton onClick={() => setSharingVerse({ text: selectionText, reference: `${selectionLabel} (${current.short})`, path: `${location.pathname}#v${selectedList[0]}` })} icon={<Share className="h-4 w-4" />}>Share</ActionButton>
+            <ActionButton onClick={() => navigate('/create/post', { state: { draft: { kind: 'word', scripture: selectionLabel, body: `“${selectionText}” (${selectionLabel}, ${current.short})`, tags: 'scripture' } } })} icon={<Pen className="h-4 w-4" />}>Post</ActionButton>
             <ActionButton className="lg:hidden" onClick={() => setStudyOpen(true)} icon={<Notebook className="h-4 w-4" />}>Study</ActionButton>
           </div>
         </div>
@@ -384,6 +390,15 @@ export default function BibleReader() {
       )}
 
       {picking && <BookPicker current={book} chapter={chapterNumber} onPick={(next, chapter) => navigate(`/bible/${translation}/${bookSlug(next)}/${chapter}`)} onClose={() => setPicking(false)} />}
+      {sharingVerse && (
+        <ShareSheet
+          title={`${sharingVerse.reference} · Revival Sound Tent`}
+          text={`“${sharingVerse.text}” — ${sharingVerse.reference}`}
+          url={`${window.location.origin}${sharingVerse.path}`}
+          makeImage={makeShareImage}
+          onClose={() => setSharingVerse(null)}
+        />
+      )}
       {noteOpen && <NoteDialog label={selectionLabel} text={selectionText} initial={highlights.get(selectedList[0])?.note ?? ''} onSave={saveNote} onClose={() => setNoteOpen(false)} />}
       {/* Play control for phones, above the bottom navigation */}
       {hasAudio && playing && selectedList.length === 0 && (

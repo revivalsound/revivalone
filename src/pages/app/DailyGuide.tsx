@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowRight, Bible, BookOpen, Check, ChevronLeft, ChevronRight, Fire, HandHeart, Loader, Notebook, Share, Sunrise } from '../../components/ui/icons'
 import { Notice } from '../../components/ui/kit'
+import ShareVerse from '../../components/bible/ShareVerse'
 import { useAuth } from '../../lib/AuthContext'
 import {
   dateForGuideDay, DEFAULT_TRANSLATION, fetchCommentary, fetchPassageText, formatReference, GUIDE_DAYS, guideDay, guideDayForDate,
@@ -177,6 +178,7 @@ export default function DailyGuide() {
           </div>
 
           {/* Verse of the day */}
+          <div className="relative">
           <Link to={votd ? readerPath(votd) : '#'} className="theme-dark bolt-card bolt-card--hover bolt-card--inset group relative block overflow-hidden rounded-[28px] border border-white/10">
             <img src="/assets/revival-dawn.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[75%_50%] transition-transform duration-700 group-hover:scale-[1.03]" />
             <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/30" />
@@ -191,6 +193,8 @@ export default function DailyGuide() {
                 ) : <p className="mt-4 text-sm text-white/75">The verse of the day couldn’t load. Check your connection.</p>}
             </div>
           </Link>
+          {votd?.text && <ShareVerse text={votd.text} reference={`${formatReference(votd)} (BSB)`} path={readerPath(votd)} label={votd.holiday ? `Verse of the day · ${votd.holiday}` : 'Verse of the day'} />}
+          </div>
 
           {/* Readings */}
           <div className="rounded-[26px] border border-white/[0.07] bg-surface p-5 sm:p-6">
